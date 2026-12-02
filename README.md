@@ -32,14 +32,13 @@ Projeto acadêmico em desenvolvimento para o gerenciamento de uma **Oficina Mec�
 - Controle de acesso por sessão (`express-session`) com expiração de **30 minutos** e middleware `verificarLogin`.
 - Criptografia de senhas com `bcryptjs` antes de salvar no banco de dados.
 - Painel principal (`GET /`) protegido por login com atalhos para os módulos do sistema.
-- Funções utilitárias de criptografia e descriptografia de CPF com **AES-256-CBC** (`criptografarCPF` e `descriptografarCPF` em `app.js`).
+- Criptografia e descriptografia de CPF com **AES-256-CBC** (`criptografarCPF` e `descriptografarCPF` em `app.js`).
+- **Módulo de Clientes (CRUD completo):** listagem com busca por nome ou e-mail (`GET /cliente/lista`), cadastro (`GET/POST /cliente/criar`), edição (`GET /cliente/editar/:id`, `POST /cliente/editar`) e exclusão (`GET /cliente/apagar/:id`, `POST /cliente/apagar`), com CPF criptografado no banco.
 - Estrutura inicial do banco de dados `oficina_db` (`database/oficina_db.sql`).
 
 ### Em construção
-- Módulo de **Clientes** (`views/clientes/` — listagem, cadastro e edição com CPF criptografado).
-- Módulo de **Veículos** (`views/veiculos/` — listagem, cadastro e vínculo com o proprietário).
-- Módulo de **Agendamentos** (`views/agendamentos/` — criação, listagem e atualização de datas/serviços).
-- Rotas CRUD no arquivo `app.js` para integrar os módulos de clientes, veículos e agendamentos.
+- Módulo de **Veículos** (`views/veiculos/` — telas `listar.ejs`, `criar.ejs`, `editar.ejs` e `apagar.ejs` criadas; aguardando implementação do conteúdo e rotas CRUD em `app.js`).
+- Módulo de **Agendamentos** (`views/agendamentos/` — telas `lista.ejs`, `criar.ejs`, `editar.ejs` e `apagar.ejs` criadas; aguardando implementação do conteúdo e rotas CRUD em `app.js`).
 
 ---
 
@@ -51,8 +50,8 @@ As dependências do projeto estão declaradas no arquivo `package.json`:
 
 | Biblioteca | Versão (`package.json`) | Finalidade Geral | Como é usada neste projeto |
 | :--- | :--- | :--- | :--- |
-| **`express`** | `^5.3.0` | Framework web minimalista para Node.js. | Cria o servidor HTTP na porta `3000`, serve arquivos estáticos da pasta `public/`, processa formulários (`express.urlencoded`) e JSON (`express.json`), e gerencia as rotas (`/login`, `/cadastrar`, `/logout`, `/`). |
-| **`ejs`** | `^7.0.2` | Motor de templates (*Embedded JavaScript*) para gerar HTML dinâmico no servidor. | Configurado como `view engine` (`./views`) em `app.js` para renderizar as telas `login.ejs`, `home.ejs` e as futuras páginas de clientes, veículos e agendamentos. |
+| **`express`** | `^5.3.0` | Framework web minimalista para Node.js. | Cria o servidor HTTP na porta `3000`, serve arquivos estáticos da pasta `public/`, processa formulários (`express.urlencoded`) e JSON (`express.json`), e gerencia as rotas (`/login`, `/cadastrar`, `/logout`, `/` e `/cliente/*`). |
+| **`ejs`** | `^7.0.2` | Motor de templates (*Embedded JavaScript*) para gerar HTML dinâmico no servidor. | Configurado como `view engine` (`./views`) em `app.js` para renderizar `login.ejs`, `home.ejs`, as telas de `clientes/` e as futuras páginas de veículos e agendamentos. |
 | **`mysql2`** | `^3.24.6` | Driver cliente de MySQL/MariaDB para Node.js com suporte a *Promises*. | Importado via `mysql2/promise` para criar o pool de conexões (`mysql.createPool`) com o banco `oficina_db` e executar queries SQL assíncronas (`await conn.query(...)`). |
 | **`express-session`** | `^1.19.0` | Middleware para gerenciamento de sessões de usuário no Express. | Mantém o usuário autenticado em `req.session.usuario` após o login, com cookie configurado para expirar em 30 minutos (`maxAge: 30 * 60 * 1000`). |
 | **`bcryptjs`** | `^3.0.3` | Biblioteca em JavaScript para geração e validação de hashes de senha (*bcrypt*). | Gera o hash da senha no cadastro (`bcrypt.hashSync(senha, 10)`) e valida a senha informada no login (`bcrypt.compareSync(senha, rows[0].senha)`). |
@@ -82,14 +81,19 @@ Sistema_oficina/
 │       └── style.css           # Folha de estilos das páginas do sistema
 ├── views/
 │   ├── agendamentos/
+│   │   ├── apagar.ejs          # (Em construção) Confirmação de exclusão de agendamento
 │   │   ├── criar.ejs           # (Em construção) Formulário de agendamento
+│   │   ├── editar.ejs          # (Em construção) Edição de agendamento
 │   │   └── lista.ejs           # (Em construção) Listagem de agendamentos
 │   ├── clientes/
-│   │   ├── criar.ejs           # (Em construção) Cadastro de cliente
-│   │   ├── editar.ejs          # (Em construção) Edição de cliente
-│   │   └── lista.ejs           # (Em construção) Listagem de clientes
+│   │   ├── apagar.ejs          # Confirmação de exclusão de cliente
+│   │   ├── criar.ejs           # Cadastro de cliente
+│   │   ├── editar.ejs          # Edição de cliente
+│   │   └── lista.ejs           # Listagem e busca de clientes
 │   ├── veiculos/
+│   │   ├── apagar.ejs          # (Em construção) Confirmação de exclusão de veículo
 │   │   ├── criar.ejs           # (Em construção) Cadastro de veículo
+│   │   ├── editar.ejs          # (Em construção) Edição de veículo
 │   │   └── listar.ejs          # (Em construção) Listagem de veículos
 │   ├── home.ejs                # Painel principal autenticado
 │   └── login.ejs               # Tela de login e cadastro de usuário
