@@ -24,6 +24,16 @@ APP.use(session({
   saveUninitialized: false,
   cookie: { maxAge: 30 * 60 * 1000 } // 30 minutos
 }));
+APP.use((req, res, next) => {
+  if (req.session && req.session.usuario) {
+    res.locals.sessaoRestanteMs = req.session.cookie.expires
+      ? Math.max(0, new Date(req.session.cookie.expires).getTime() - Date.now())
+      : (req.session.cookie.maxAge || 30 * 60 * 1000);
+  } else {
+    res.locals.sessaoRestanteMs = null;
+  }
+  next();
+});
 // 4. Funções de Criptografia AES-256 para o CPF (LGDP)
 const ALGORITHM = 'aes-256-cbc';
 const CHAVE = crypto.scryptSync('chave_secreta_oficina_2026', 'salt', 32);
@@ -165,6 +175,17 @@ APP.post('/cliente/apagar', verificarLogin, async (req, res) => {
     await conn.query('DELETE FROM cliente WHERE id_cliente = ?', [id]);
 
     res.redirect('/cliente/lista');
+});
+
+//=======================================
+//ROTAS DE VEÍCULOS E AGENDAMENTOS
+//=======================================
+APP.get('/veiculo/lista', verificarLogin, (req, res) => {
+    res.render('veiculos/listar.ejs', { usuario: req.session.usuario });
+});
+
+APP.get('/agendamento/lista', verificarLogin, (req, res) => {
+    res.render('agendamentos/lista.ejs', { usuario: req.session.usuario });
 });
 //=======================================
 //INICIALIZAÇÃO DO SERVIDOR

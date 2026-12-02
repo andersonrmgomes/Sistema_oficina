@@ -7,13 +7,7 @@
     <title>Excluir Veículo - Oficina Mecânica</title>
 </head>
 <body class="pagina-interna">
-    <header class="topo">
-        <h1>Oficina Mecânica</h1>
-        <div class="usuario-info">
-            <span>Olá, <strong><%= usuario.nome %></strong></span>
-            <a href="/" class="btn-voltar">Início</a>
-            <a href="/logout" class="btn-sair">Sair</a>
-        </div>
-    </header>
+    <%- include('../partials/topo', { paginaAtiva: 'veiculos' }) %>
+    <%- include('../partials/rodape') %>
 </body>
 </html>
