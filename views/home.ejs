@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Início - Oficina Mecânica</title>
+</head>
+<body class="pagina-interna">
+    <header class="topo">
+        <h1>Oficina Mecânica</h1>
+        <div class="usuario-info">
+            <span>Olá, <strong><%= usuario.nome %></strong></span>
+            <a href="/logout" class="btn-sair">Sair</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2>Painel Principal</h2>
+        <p>Selecione um módulo abaixo para gerenciar:</p>
+
+        <div class="menu-cards">
+            <a href="/cliente/lista" class="card">
+                <h3>Clientes</h3>
+                <p>Cadastrar, buscar e editar clientes (CPF protegido pela LGPD).</p>
+            </a>
+
+            <a href="/veiculo/lista" class="card">
+                <h3>Veículos</h3>
+                <p>Gerenciar veículos e vincular aos seus respectivos proprietários.</p>
+            </a>
+
+            <a href="/agendamento/lista" class="card">
+                <h3>Agendamentos</h3>
+                <p>Consultar serviços ordenados por ano e atualizar datas.</p>
+            </a>
+        </div>
+    </main>
+</body>
+</html>
